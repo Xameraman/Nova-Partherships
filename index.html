@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVA — Partnerships</title>
+    <meta name="description" content="NOVA official partnerships. Trusted servers and communities we work with.">
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    <style>
+        :root {
+            --bg: #0d1b2a;
+            --bg2: #12253a;
+            --card: #152233;
+            --card2: #1a2f47;
+            --text: #e8e8ff;
+            --muted: #8b9bb2;
+            --border: #23415f;
+            --accent: #00e5ff;
+            --gold: #ffd700;
+            --purple: #9b59b6;
+            --green: #2ecc71;
+            --red: #e74c3c;
+            --shadow: 0 10px 30px rgba(0,0,0,.28);
+        }
+
+        [data-theme="light"] {
+            --bg: #eef4fb;
+            --bg2: #e2ebf5;
+            --card: #ffffff;
+            --card2: #f7fbff;
+            --text: #18283b;
+            --muted: #5b6f88;
+            --border: #c8d6e4;
+            --shadow: 0 10px 30px rgba(20,40,60,.12);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            background: radial-gradient(circle at top, rgba(0,229,255,.08), transparent 38%),
+                        linear-gradient(180deg, var(--bg2), var(--bg));
+            color: var(--text);
+            font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        a { color: inherit; }
+
+        .page { max-width: 1100px; margin: 0 auto; padding: 18px; }
+
+        .header {
+            position: sticky; top: 0; z-index: 50;
+            backdrop-filter: blur(10px);
+            background: color-mix(in srgb, var(--bg2) 85%, transparent);
+            border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+            border-radius: 18px; box-shadow: var(--shadow);
+            padding: 14px 16px; display: flex; align-items: center; justify-content: space-between;
+            gap: 14px; flex-wrap: wrap; margin-bottom: 18px;
+        }
+
+        .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+        .brand img { width: 48px; height: 48px; border-radius: 14px; object-fit: cover; border: 1px solid var(--border); box-shadow: 0 0 0 3px rgba(255,255,255,.03); flex-shrink: 0; }
+        .brand-text { min-width: 0; }
+        .brand-title { font-size: 1.1rem; font-weight: 800; letter-spacing: .4px; line-height: 1.15; }
+        .brand-sub { margin-top: 3px; font-size: .82rem; color: var(--muted); line-height: 1.3; }
+
+        .header-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+        .btn {
+            border: 1px solid var(--border); background: var(--card); color: var(--text);
+            text-decoration: none; padding: 10px 14px; border-radius: 12px; font-size: .88rem;
+            font-weight: 700; cursor: pointer; transition: transform .15s ease, border-color .15s ease, opacity .15s ease, background .15s ease;
+            display: inline-flex; align-items: center; gap: 8px; box-shadow: var(--shadow); font-family: inherit;
+        }
+        .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+        .btn.primary { background: linear-gradient(135deg, var(--accent), var(--gold)); color: #07111e; border-color: transparent; }
+
+        .hero {
+            border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+            background: linear-gradient(180deg, color-mix(in srgb, var(--card2) 70%, transparent), var(--card));
+            border-radius: 22px; box-shadow: var(--shadow); padding: 26px; margin-bottom: 18px;
+            text-align: center;
+        }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 8px; font-size: .78rem; font-weight: 800;
+            letter-spacing: .08em; text-transform: uppercase; color: var(--gold);
+            background: rgba(255,215,0,.08); border: 1px solid rgba(255,215,0,.22);
+            padding: 7px 12px; border-radius: 999px; margin-bottom: 12px;
+        }
+        .hero h1 { font-size: clamp(1.5rem,4vw,2.4rem); line-height: 1.1; margin-bottom: 10px; }
+        .hero p { max-width: 600px; margin: 0 auto; color: var(--muted); line-height: 1.7; font-size: .98rem; }
+
+        .partners-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .partner-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 24px 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: transform .2s, border-color .2s, box-shadow .2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+        }
+        .partner-card:hover:not(.placeholder) {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+            box-shadow: 0 16px 36px rgba(0,229,255,.15);
+        }
+        .partner-card.placeholder {
+            opacity: 0.6;
+            cursor: default;
+            border-style: dashed;
+        }
+
+        .partner-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(0,229,255,.3);
+            box-shadow: 0 0 20px rgba(0,229,255,.15);
+            background: var(--card2);
+        }
+        .partner-icon.placeholder-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            background: rgba(255,255,255,.03);
+            border: 3px dashed var(--border);
+        }
+
+        .partner-name {
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: var(--text);
+        }
+        .partner-desc {
+            font-size: .88rem;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+        .partner-desc.placeholder-text {
+            color: var(--muted);
+            font-style: italic;
+        }
+
+        .partner-btn {
+            margin-top: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 22px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: .9rem;
+            text-decoration: none;
+            background: linear-gradient(135deg, var(--accent), var(--gold));
+            color: #07111e;
+            border: none;
+            box-shadow: 0 4px 14px rgba(0,229,255,.25);
+            transition: transform .2s, box-shadow .2s;
+        }
+        .partner-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0,229,255,.45);
+        }
+        .partner-btn.disabled {
+            background: var(--card2);
+            color: var(--muted);
+            cursor: not-allowed;
+            pointer-events: none;
+            box-shadow: none;
+        }
+
+        .footer {
+            margin-top: 18px;
+            border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+            background: color-mix(in srgb, var(--card) 88%, transparent);
+            border-radius: 20px; padding: 16px;
+            box-shadow: var(--shadow); text-align: center; color: var(--muted); line-height: 1.7; font-size: .92rem;
+        }
+        .footer strong { color: var(--text); }
+
+        .floating-link {
+            position: fixed; left: 18px; bottom: 18px; z-index: 60; display: inline-flex; align-items: center;
+            gap: 8px; padding: 11px 14px; border-radius: 999px; text-decoration: none;
+            background: linear-gradient(135deg, var(--accent), var(--purple)); color: #09111d; font-weight: 900;
+            box-shadow: var(--shadow); border: none; font-size: .85rem;
+        }
+        .floating-link img { width: 18px; height: 18px; border-radius: 5px; object-fit: cover; }
+
+        #discord-live-badge {
+            position: fixed; bottom: 22px; left: 50%; z-index: 61; transform: translateX(-50%);
+            background: linear-gradient(135deg,#5865F2,#4752C4); color: #fff; padding: 8px 16px;
+            border-radius: 24px; font-size: .78rem; font-weight: 700; box-shadow: 0 4px 18px rgba(88,101,242,.45);
+            text-decoration: none; display: flex; align-items: center; gap: 7px;
+            transition: transform .2s,box-shadow .2s; white-space: nowrap; font-family: inherit;
+        }
+        #discord-live-badge:hover { transform: translateX(-50%) scale(1.05); box-shadow: 0 6px 24px rgba(88,101,242,.7); }
+        #discord-live-badge img { width: 20px; height: 20px; border-radius: 5px; object-fit: cover; flex-shrink: 0; box-shadow: 0 0 6px rgba(255,255,255,.3); }
+
+        #nova-widget-btn {
+            position: fixed; bottom: 24px; right: 24px; z-index: 99999; width: 58px; height: 58px;
+            border-radius: 50%; background: linear-gradient(135deg,#9B4FDB,#5865F2); border: none;
+            cursor: pointer; box-shadow: 0 4px 20px rgba(155,79,219,0.5); display: flex;
+            align-items: center; justify-content: center; font-size: 28px; line-height: 1;
+            transition: transform .2s,box-shadow .2s; animation: nova-pulse-ring 2.5s ease-in-out infinite;
+            color: #fff;
+        }
+        @keyframes nova-pulse-ring { 0%,100%{box-shadow:0 4px 20px rgba(155,79,219,0.5);} 50%{box-shadow:0 4px 32px rgba(155,79,219,0.9),0 0 0 8px rgba(155,79,219,0.15);} }
+        #nova-widget-btn:hover { transform: scale(1.1); }
+        #nova-widget-panel {
+            position: fixed; bottom: 94px; right: 24px; z-index: 99998; width: 340px; max-width: calc(100vw - 48px);
+            background: rgba(12,18,32,0.97); border: 1.5px solid rgba(155,79,219,0.4); border-radius: 16px;
+            box-shadow: 0 16px 48px rgba(0,0,0,0.6),0 0 30px rgba(155,79,219,0.15); display: flex;
+            flex-direction: column; transform: scale(0.9) translateY(16px); opacity: 0; pointer-events: none;
+            transition: all 0.25s cubic-bezier(.4,0,.2,1); overflow: hidden; max-height: 520px;
+        }
+        #nova-widget-panel.nova-open { transform: scale(1) translateY(0); opacity: 1; pointer-events: all; }
+        #nova-panel-header {
+            background: linear-gradient(135deg,rgba(155,79,219,0.25),rgba(88,101,242,0.2));
+            padding: 14px 16px; display: flex; align-items: center; gap: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.07); flex-shrink: 0;
+        }
+        #nova-avatar { width: 36px; height: 36px; border-radius: 50%; overflow: hidden; flex-shrink: 0; box-shadow: 0 0 12px rgba(155,79,219,0.5); background: linear-gradient(135deg,#9B4FDB,#5865F2); display: flex; align-items: center; justify-content: center; font-size: 20px; }
+        #nova-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        #nova-panel-title { font-weight: 900; font-size: 14px; color: #fff; line-height: 1.2; }
+        #nova-panel-sub { font-size: 11px; color: rgba(255,255,255,0.45); margin-top: 2px; }
+        #nova-online-dot { width: 8px; height: 8px; border-radius: 50%; background: #47C96B; margin-left: auto; flex-shrink: 0; box-shadow: 0 0 6px #47C96B; animation: nova-blink 2s ease-in-out infinite; }
+        @keyframes nova-blink { 0%,100%{opacity:1} 50%{opacity:0.4} }
+        #nova-messages {
+            flex: 1; overflow-y: auto; padding: 14px 14px 8px; display: flex; flex-direction: column;
+            gap: 10px; font-family: 'Segoe UI',sans-serif; scrollbar-width: thin;
+            scrollbar-color: rgba(155,79,219,0.3) transparent;
+        }
+        #nova-messages::-webkit-scrollbar { width: 4px; }
+        #nova-messages::-webkit-scrollbar-track { background: transparent; }
+        #nova-messages::-webkit-scrollbar-thumb { background: rgba(155,79,219,0.3); border-radius: 2px; }
+        .nova-msg { max-width: 85%; padding: 10px 13px; border-radius: 12px; font-size: 13.5px; line-height: 1.65; animation: nova-pop .2s ease; word-break: break-word; }
+        @keyframes nova-pop { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:none} }
+        .nova-msg.user { align-self: flex-end; background: linear-gradient(135deg,#9B4FDB,#5865F2); color: #fff; border-bottom-right-radius: 4px; }
+        .nova-msg.bot { align-self: flex-start; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); color: #E0EAF0; border-bottom-left-radius: 4px; }
+        .nova-msg.bot strong { color: #FFD700; }
+        .nova-msg.bot em { color: #47C96B; font-style: normal; }
+        .nova-msg.bot code { background: rgba(0,0,0,0.4); padding: 1px 5px; border-radius: 3px; font-size: 12px; color: #FFD700; }
+        .nova-typing { align-self: flex-start; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; border-bottom-left-radius: 4px; padding: 10px 14px; display: flex; gap: 5px; align-items: center; }
+        .nova-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(155,79,219,0.8); animation: nova-bounce .9s ease-in-out infinite; }
+        .nova-dot:nth-child(2) { animation-delay: .15s; }
+        .nova-dot:nth-child(3) { animation-delay: .3s; }
+        @keyframes nova-bounce { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-6px)} }
+        #nova-input-row { display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid rgba(255,255,255,0.07); background: rgba(0,0,0,0.2); flex-shrink: 0; }
+        #nova-input { flex: 1; background: rgba(255,255,255,0.06); border: 1.5px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 9px 13px; color: #fff; font-size: 13px; font-family: 'Segoe UI',sans-serif; outline: none; resize: none; max-height: 80px; overflow-y: auto; transition: border-color .2s; }
+        #nova-input:focus { border-color: rgba(155,79,219,0.6); }
+        #nova-input::placeholder { color: rgba(255,255,255,0.3); }
+        #nova-input:disabled { opacity: 0.5; cursor: not-allowed; }
+        #nova-send { width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg,#9B4FDB,#5865F2); border: none; cursor: pointer; color: #fff; font-size: 17px; display: flex; align-items: center; justify-content: center; transition: transform .15s,opacity .15s; flex-shrink: 0; align-self: flex-end; }
+        #nova-send:hover:not(:disabled) { transform: scale(1.08); }
+        #nova-send:disabled { opacity: 0.4; cursor: not-allowed; }
+        #nova-footer-note { text-align: center; font-size: 10px; color: rgba(255,255,255,0.2); padding: 4px 0 8px; font-family: 'Segoe UI',sans-serif; flex-shrink: 0; }
+        #nova-captcha-wrap { padding: 12px; display: none; text-align: center; border-top: 1px solid rgba(255,255,255,0.07); background: rgba(0,0,0,0.16); }
+
+        @media (max-width: 860px) {
+            .header { position: relative; top: auto; }
+            .partners-section { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 600px) {
+            .page { padding: 12px; }
+            .hero, .partner-card, .footer { padding: 16px; border-radius: 18px; }
+            .btn { width: 100%; justify-content: center; }
+            .header-actions { width: 100%; }
+            .header-actions .btn { flex: 1; }
+            .floating-link { left: 10px; right: auto; bottom: 14px; padding: 10px 12px; font-size: .78rem; }
+            #discord-live-badge { bottom: 14px; left: 50%; transform: translateX(-50%); font-size: .7rem; padding: 7px 12px; }
+            #nova-widget-btn { right: 10px; bottom: 14px; width: 50px; height: 50px; font-size: 24px; }
+            #nova-widget-panel { right: 10px; bottom: 78px; width: calc(100vw - 20px); }
+        }
+        @media (max-width: 400px) {
+            .floating-link { left: 4px; bottom: 10px; padding: 8px 10px; font-size: .7rem; gap: 4px; border-radius: 20px; }
+            .floating-link img { width: 14px; height: 14px; }
+            #discord-live-badge { bottom: 10px; font-size: .65rem; padding: 6px 10px; border-radius: 18px; }
+            #nova-widget-btn { right: 4px; bottom: 10px; width: 44px; height: 44px; font-size: 20px; }
+            #nova-widget-panel { right: 4px; bottom: 66px; width: calc(100vw - 8px); }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <header class="header">
+        <div class="brand">
+            <img src="https://i.ibb.co/cK60Sp0h/b41e6534d3e9.png" alt="NOVA icon" />
+            <div class="brand-text">
+                <div class="brand-title">NOVA</div>
+                <div class="brand-sub">Nexus Of Verified Assets</div>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button class="btn" id="themeBtn" type="button">🌙 Theme</button>
+            <a class="btn" href="https://nova-library.pages.dev/" target="_blank" rel="noopener noreferrer">📚 NOVA Library</a>
+            <a class="btn primary" href="https://discord.gg/ThgxvPtUjZ" target="_blank" rel="noopener noreferrer">💬 Join NOVA</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-badge">🤝 PARTNERSHIPS</div>
+        <h1>Our Trusted Partners</h1>
+        <p>These are the communities and services we officially partner with. Check them out and join the network!</p>
+    </section>
+
+    <div class="partners-section">
+        <!-- yFree – Partner #1 -->
+        <div class="partner-card">
+            <img src="https://i.ibb.co/VYK8t2Y0/f77d9eec61ba.webp" alt="yFree icon" class="partner-icon" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="partner-icon placeholder-icon" style="display:none;">🆓</div>
+            <div class="partner-name">yFree</div>
+            <div class="partner-desc">Free Minecraft hosting &amp; community. Quality servers, zero cost.</div>
+            <a href="https://discord.gg/yTXf8R7cGb" target="_blank" rel="noopener noreferrer" class="partner-btn">Join yFree</a>
+        </div>
+
+        <!-- Coming Soon slot #1 -->
+        <div class="partner-card placeholder">
+            <div class="partner-icon placeholder-icon">❓</div>
+            <div class="partner-name">Coming Soon</div>
+            <div class="partner-desc placeholder-text">A new partner will be announced soon. Stay tuned!</div>
+            <span class="partner-btn disabled">Coming Soon</span>
+        </div>
+
+        <!-- Coming Soon slot #2 -->
+        <div class="partner-card placeholder">
+            <div class="partner-icon placeholder-icon">❓</div>
+            <div class="partner-name">Coming Soon</div>
+            <div class="partner-desc placeholder-text">We're adding more trusted partners. Check back later.</div>
+            <span class="partner-btn disabled">Coming Soon</span>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <strong>NOVA — Nexus Of Verified Assets</strong><br />
+        Verified. Organized. Creator Respecting.<br />
+        <a href="https://nova-library.pages.dev/" target="_blank" rel="noopener noreferrer">https://nova-library.pages.dev/</a>
+    </footer>
+</div>
+
+<a class="floating-link" href="https://nova-library.pages.dev/" target="_blank" rel="noopener noreferrer" title="Open NOVA Library">
+    <img src="https://i.ibb.co/cK60Sp0h/b41e6534d3e9.png" alt="NOVA" />
+    NOVA Library
+</a>
+
+<button id="nova-widget-btn" title="Chat with NOVA Assistant">🤖</button>
+<div id="nova-widget-panel">
+    <div id="nova-panel-header">
+        <div id="nova-avatar">
+            <img src="https://i.ibb.co/cK60Sp0h/b41e6534d3e9.png" alt="NOVA">
+        </div>
+        <div>
+            <div id="nova-panel-title">NOVA Assistant</div>
+            <div id="nova-panel-sub">Nexus Of Verified Assets</div>
+        </div>
+        <div id="nova-online-dot"></div>
+    </div>
+    <div id="nova-messages">
+        <div class="nova-msg bot">Hey! 👋 I'm <strong>NOVA Assistant</strong>. Ask me anything about <em>NOVA</em>, our partners, or anything else — I'm here to help!</div>
+    </div>
+    <div id="nova-captcha-wrap">
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAADQ644b2jjSd7BsB" data-callback="onCaptchaSuccess" data-theme="dark" data-size="flexible" style="max-width:300px;margin:0 auto;"></div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.3);text-align:center;margin-top:6px;font-family:sans-serif;">Verify you're human to start chatting</div>
+    </div>
+    <div id="nova-input-row">
+        <textarea id="nova-input" placeholder="Ask me anything..." rows="1"></textarea>
+        <button id="nova-send">➤</button>
+    </div>
+    <div id="nova-footer-note">NOVA Assistance</div>
+</div>
+
+<script>
+    const themeBtn = document.getElementById('themeBtn');
+    const root = document.documentElement;
+    function setTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        themeBtn.textContent = theme === 'dark' ? '🌙 Theme' : '☀️ Theme';
+        localStorage.setItem('nova_theme', theme);
+    }
+    themeBtn.addEventListener('click', () => {
+        const current = root.getAttribute('data-theme') || 'dark';
+        setTheme(current === 'dark' ? 'light' : 'dark');
+    });
+    const savedTheme = localStorage.getItem('nova_theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') setTheme(savedTheme);
+    else setTheme('dark');
+</script>
+<script>
+    (function() {
+        const API_URL = 'https://xameraman5022-nova-guides.hf.space/chat';
+        const STATUS_URL = 'https://xameraman5022-nova-guides.hf.space/status';
+        const SOURCE = 'partnerships';
+
+        let token = localStorage.getItem('nova_token');
+        if (!token) { token = crypto.randomUUID(); localStorage.setItem('nova_token', token); }
+
+        const fingerprint = navigator.userAgent + "_" + screen.width + "x" + screen.height + "_" + Intl.DateTimeFormat().resolvedOptions().timeZone;
+        const HEADERS = { 'Content-Type': 'application/json', 'x-user-token': token, 'x-user-fp': fingerprint };
+
+        let captchaVerified = sessionStorage.getItem('nova_captcha') === 'yes';
+        let captchaToken = null;
+
+        window.onCaptchaSuccess = function(cfToken) {
+            captchaToken = cfToken;
+            captchaVerified = true;
+            sessionStorage.setItem('nova_captcha', 'yes');
+            document.getElementById('nova-captcha-wrap').style.display = 'none';
+            document.getElementById('nova-input-row').style.display = 'flex';
+            const footer = document.getElementById('nova-footer-note');
+            if (footer) footer.textContent = 'NOVA AI • Powered by NOVA Official';
+            document.getElementById('nova-input').focus();
+        };
+
+        const BAD_WORDS = ["fuck","f*ck","fck","fuk","fuq","fvck","shit","sh1t","sh*t","sht","bitch","b*tch","btch","biatch","bastard","cunt","c*nt","dick","d*ck","cock","c*ck","pussy","p*ssy","piss","p*ss","whore","wh*re","slut","sl*t","retard","retarded","i will kill","i'll kill","gonna kill","i hate you","hate you","shut up","stfu","go die","kys","kill yourself","you suck","sucks ass","useless bot","stupid bot","dumb bot","garbage bot","trash bot","worst bot","useless ai","stupid ai","dumb ai","this is trash","this is garbage","you're trash","you're garbage","you're useless","you're stupid","you're dumb","you're an idiot","you are trash","you are garbage","you are useless","you are stupid","you are dumb","you are an idiot","nsfw","porn","pornography","xxx","nude","naked","hentai","lewd","explicit","erotic","onlyfans","fetish","gore","self harm","self-harm","suicide method","how to kill","how to make bomb"];
+        const MULTI_WORD_BAD = BAD_WORDS.filter(w => w.includes(" "));
+        const SINGLE_BAD = BAD_WORDS.filter(w => !w.includes(" "));
+        function isBadMessage(text) { const l = text.toLowerCase(); for (const p of MULTI_WORD_BAD) if (l.includes(p)) return true; const t = new Set(l.match(/[a-z0-9*]+/g) || []); const c = new Set(l.replace(/\s+/g, '').match(/[a-z0-9*]+/g) || []); for (const w of SINGLE_BAD) if (t.has(w) || c.has(w)) return true; return false; }
+
+        const REPEAT_WINDOW = 5, REPEAT_LOCK_AT = 3, SHORT_LOCK_AT = 2, REPEAT_TIME_WIN = 60000;
+        let msgHistory = [], shortWarnShown = false;
+        function normMsg(t) { return t.toLowerCase().trim().replace(/\s+/g, ' '); }
+        function simil(a, b) { if (!a || !b) return 0; const L = Math.max(a.length, b.length), S = Math.min(a.length, b.length); if (!L) return 1; let m = 0; for (let i = 0; i < S; i++) if (a[i] === b[i]) m++; return m / L; }
+        function checkRepetitive(text) { const n = normMsg(text), now = Date.now(); msgHistory = msgHistory.filter(e => now - e.t <= REPEAT_TIME_WIN); if (n.length <= 2) { const sc = msgHistory.filter(e => e.m === n).length; if (sc >= SHORT_LOCK_AT) return { lock: true, reason: 'short' }; if (!shortWarnShown) { shortWarnShown = true; return { lock: false, warn: true }; } } const ec = msgHistory.filter(e => e.m === n).length; if (ec >= REPEAT_LOCK_AT - 1) return { lock: true, reason: 'exact' }; const sc = msgHistory.filter(e => simil(n, e.m) >= 0.85 && n !== e.m).length; if (sc >= 2) return { lock: true, reason: 'similar' }; msgHistory.push({ m: n, t: Date.now() }); if (msgHistory.length > REPEAT_WINDOW) msgHistory = msgHistory.slice(-REPEAT_WINDOW); return { lock: false }; }
+
+        let history = [], isOpen = false, isLoading = false, chatLocked = false, countdownInt = null;
+        const btn = document.getElementById('nova-widget-btn'), panel = document.getElementById('nova-widget-panel'), msgs = document.getElementById('nova-messages'), input = document.getElementById('nova-input'), sendBtn = document.getElementById('nova-send'), footer = document.getElementById('nova-footer-note');
+
+        function updateCaptchaState() { const cw = document.getElementById('nova-captcha-wrap'), ir = document.getElementById('nova-input-row'); if (captchaVerified) { if (cw) cw.style.display = 'none'; if (ir) ir.style.display = 'flex'; } else { if (cw) cw.style.display = 'block'; if (ir) ir.style.display = 'none'; if (footer) footer.textContent = '🔒 Verify to start chatting'; } }
+        let slowBanner = null;
+        function showSlowBanner(s) { if (slowBanner) return; slowBanner = document.createElement('div'); slowBanner.style.cssText = 'background:rgba(251,191,36,0.12);border-bottom:1px solid rgba(251,191,36,0.3);color:#fbbf24;font-size:11px;font-weight:700;text-align:center;padding:6px 10px;flex-shrink:0;'; slowBanner.textContent = `🛡️ High load detected — slow mode active (${s}s)`; panel.insertBefore(slowBanner, msgs); }
+        function hideSlowBanner() { if (slowBanner) { slowBanner.remove(); slowBanner = null; } }
+
+        const header = document.getElementById('nova-panel-header');
+        if (header) { const nc = document.createElement('button'); nc.title = 'New conversation'; nc.textContent = '🔄'; nc.style.cssText = 'background:none;border:none;cursor:pointer;font-size:16px;opacity:0.45;transition:opacity .2s;padding:2px 4px;margin-left:auto;flex-shrink:0;'; nc.onmouseover = () => nc.style.opacity = '1'; nc.onmouseout = () => nc.style.opacity = '0.45'; nc.addEventListener('click', resetChat); const dot = document.getElementById('nova-online-dot'); if (dot) header.insertBefore(nc, dot); else header.appendChild(nc); }
+
+        function startCountdown(s) { clearInterval(countdownInt); let r = s; function tick() { if (r <= 0) { clearInterval(countdownInt); checkStatusOnLoad(); return; } const m = Math.floor(r / 60), sec = r % 60; if (footer) footer.textContent = m > 0 ? `⏳ Locked ${m}m ${sec}s` : `⏳ Locked ${sec}s`; r--; } tick(); countdownInt = setInterval(tick, 1000); }
+        function lockChat(msg, unlockIn) { clearInterval(countdownInt); chatLocked = true; input.disabled = true; sendBtn.disabled = true; input.placeholder = '⛔ Locked. Wait for timer.'; addMessage('bot', msg); if (unlockIn > 0) startCountdown(unlockIn); else if (footer) footer.textContent = '⚠️ Locked · Refresh to unlock'; }
+        function unlockChat() { clearInterval(countdownInt); chatLocked = false; input.disabled = false; sendBtn.disabled = false; input.placeholder = 'Ask me anything...'; hideSlowBanner(); if (footer) footer.textContent = 'NOVA AI • Powered by NOVA Official'; addMessage('bot', '✅ Lock lifted! You can send messages again. Please keep it respectful. 😊'); }
+        function resetChat() { if (isLoading) return; clearInterval(countdownInt); history = []; msgHistory = []; shortWarnShown = false; chatLocked = false; input.disabled = false; sendBtn.disabled = false; input.placeholder = 'Ask me anything...'; hideSlowBanner(); if (footer) footer.textContent = 'NOVA AI • Powered by NOVA Official'; msgs.innerHTML = ''; addMessage('bot', '🔄 Chat cleared! Hey! 👋 I\'m <strong>NOVA Assistant</strong>. Ask me anything — I\'m here to help!'); captchaVerified = false; captchaToken = null; sessionStorage.removeItem('nova_captcha'); updateCaptchaState(); if (window.turnstile) window.turnstile.reset(); }
+
+        async function checkStatusOnLoad() { try { const res = await fetch(STATUS_URL, { headers: HEADERS }); if (!res.ok) return; const data = await res.json(); if (data.slow_mode && data.slow_until > 0) showSlowBanner(data.slow_until); else hideSlowBanner(); if (data.locked && data.unlock_in > 0) { chatLocked = true; input.disabled = true; sendBtn.disabled = true; input.placeholder = '⛔ Locked. Wait for timer.'; startCountdown(data.unlock_in); if (isOpen) addMessage('bot', `⛔ You are still locked — ${data.unlock_in}s remaining. Refreshing won't bypass this.`); } else if (chatLocked && !data.locked) unlockChat(); } catch (e) {} }
+        updateCaptchaState(); checkStatusOnLoad();
+
+        btn.addEventListener('click', () => { isOpen = !isOpen; panel.classList.toggle('nova-open', isOpen); btn.textContent = isOpen ? '✕' : '🤖'; if (isOpen) { scrollToBottom(); checkStatusOnLoad(); updateCaptchaState(); } });
+        input.addEventListener('input', () => { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 80) + 'px'; });
+        input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); } });
+        sendBtn.addEventListener('click', sendMessage);
+
+        async function sendMessage() {
+            if (chatLocked) return;
+            if (!captchaVerified) { updateCaptchaState(); return; }
+            const text = input.value.trim();
+            if (!text || isLoading) return;
+            if (text.length > 600) { lockChat('⛔ <strong>Chat locked</strong> — message too long. Keep under 600 chars. 🔄', 15); return; }
+            if (isBadMessage(text)) { lockChat('⛔ <strong>Chat locked</strong> — swearing, NSFW, and rude behavior are not allowed. 🔄', 15); return; }
+            const rep = checkRepetitive(text);
+            if (rep.warn) { addMessage('bot', '💡 Please ask a proper question! Very short messages may be limited. 😊'); input.value = ''; input.style.height = 'auto'; return; }
+            if (rep.lock) { lockChat(rep.reason === 'short' ? '⛔ <strong>Chat locked</strong> — please type real questions. 🔄' : '⛔ <strong>Chat locked</strong> — stop repeating the same message. 🔄', 15); return; }
+
+            addMessage('user', text); history.push({ role: 'user', content: text }); input.value = ''; input.style.height = 'auto';
+            const typing = addTyping(); setLoading(true);
+            try {
+                const res = await fetch(API_URL, { method: 'POST', headers: HEADERS, body: JSON.stringify({ message: text, history: history.slice(0, -1), source: SOURCE, captcha_token: captchaToken || '' }) });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const data = await res.json();
+                if (data.captcha) { typing.remove(); captchaVerified = false; captchaToken = null; sessionStorage.removeItem('nova_captcha'); updateCaptchaState(); if (window.turnstile) window.turnstile.reset(); addMessage('bot', '⛔ Human verification failed. Please verify again.'); setLoading(false); return; }
+                if (data.locked) { typing.remove(); lockChat(data.response || '⛔ You have been locked. Please wait.', data.unlock_in || 15); setLoading(false); return; }
+                if (data.slow_mode) { typing.remove(); showSlowBanner(data.unlock_in || 60); addMessage('bot', data.response || '🛡️ NOVA is under high load. Please wait.'); setLoading(false); return; }
+                if (data.spam) { typing.remove(); lockChat(data.response || '⛔ Chat locked. Refresh to unlock.', 0); setLoading(false); return; }
+                const reply = data.response || 'Sorry, no response. Please try again.';
+                history.push({ role: 'assistant', content: reply }); typing.remove(); addMessage('bot', reply);
+            } catch (err) { typing.remove(); addMessage('bot', '⚠️ Something went wrong. Please try again in a moment.'); console.error('[NOVA Widget]', err); }
+            finally { setLoading(false); input.focus(); }
+        }
+
+        function addMessage(role, text) { const div = document.createElement('div'); div.className = `nova-msg ${role}`; div.innerHTML = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\*(.*?)\*/g, '<em>$1</em>').replace(/`(.*?)`/g, '<code>$1</code>').replace(/\n/g, '<br>'); msgs.appendChild(div); scrollToBottom(); return div; }
+        function addTyping() { const div = document.createElement('div'); div.className = 'nova-typing'; div.innerHTML = '<div class="nova-dot"></div><div class="nova-dot"></div><div class="nova-dot"></div>'; msgs.appendChild(div); scrollToBottom(); return div; }
+        function scrollToBottom() { msgs.scrollTop = msgs.scrollHeight; }
+        function setLoading(s) { isLoading = s; input.disabled = s; sendBtn.disabled = s; }
+    })();
+</script>
+<script>
+    (async function() {
+        try {
+            const res = await fetch('https://discord.com/api/guilds/1402293305785581721/widget.json');
+            if (!res.ok) return;
+            const data = await res.json();
+            const count = data.presence_count;
+            const badge = document.createElement('a');
+            badge.id = 'discord-live-badge';
+            badge.href = 'https://discord.gg/ThgxvPtUjZ';
+            badge.target = '_blank';
+            badge.rel = 'noopener';
+            badge.style.cssText = 'position:fixed;bottom:22px;left:50%;z-index:61;transform:translateX(-50%);background:linear-gradient(135deg,#5865F2,#4752C4);color:#fff;padding:8px 16px;border-radius:24px;font-size:.78rem;font-weight:700;box-shadow:0 4px 18px rgba(88,101,242,.45);text-decoration:none;display:flex;align-items:center;gap:7px;transition:transform .2s,box-shadow .2s;white-space:nowrap;font-family:inherit;';
+            const icon = document.createElement('img');
+            icon.src = 'https://i.ibb.co/cK60Sp0h/b41e6534d3e9.png';
+            icon.style.cssText = 'width:20px;height:20px;border-radius:5px;object-fit:cover;flex-shrink:0;box-shadow:0 0 6px rgba(255,255,255,.3);';
+            badge.appendChild(icon);
+            badge.appendChild(document.createTextNode('🟢 ' + count + ' online · Join NOVA'));
+            badge.onmouseover = () => { badge.style.transform = 'translateX(-50%) scale(1.05)'; badge.style.boxShadow = '0 6px 24px rgba(88,101,242,.7)'; };
+            badge.onmouseout = () => { badge.style.transform = 'translateX(-50%) scale(1)'; badge.style.boxShadow = '0 4px 18px rgba(88,101,242,.45)'; };
+            document.body.appendChild(badge);
+        } catch (e) {}
+    })();
+</script>
+</body>
+</html>
